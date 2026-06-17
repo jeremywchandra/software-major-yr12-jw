@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Dashboard</title>
+    <style>
+      body {
+        background-color: rgb(10, 123, 0);
+        margin: 0;
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      .dashboard-container {
+        text-align: center;
+        width: 100%;
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+      h1 {
+        color: #ffffff !important;
+        font-size: 42px;
+        margin-top: 0;
+        margin-bottom: 20px;
+        display: block;
+      }
+      .dash-btn {
+        display: inline-block;
+        width: 100%;
+        max-width: 400px;
+        padding: 40px 20px;
+        background-color: #000000;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        box-sizing: border-box;
+        transition:
+          transform 0.1s,
+          background-color 0.2s;
+      }
+      .dash-btn:hover {
+        background-color: #1a1a1a;
+        transform: scale(1.02);
+      }
+      .dash-btn h2 {
+        margin: 0;
+        font-size: 24px;
+      }
+      .logout-btn {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        padding: 12px 24px;
+        background-color: #930000;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 16px;
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- creates the buttons for the different page routes as the dashboard is the central hub of navigation within the app -->
+    <div class="dashboard-container">
+      <h1>Dashboard</h1>
+      <a href="{{ url_for('profile') }}" class="dash-btn">
+        <h2>Profile</h2>
+      </a>
+      <a href="{{ url_for('tourhub') }}" class="dash-btn">
+        <h2>Map</h2>
+      </a>
+      <a href="{{ url_for('today_timetable') }}" class="dash-btn">
+        <h2>My Timetable</h2>
+      </a>
+    </div>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+  </body>
+  <!-- portion above this is the logout button, you'll never guess what it does -->
+</html>

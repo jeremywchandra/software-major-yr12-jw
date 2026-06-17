@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Campus Map - SMSHS</title>
+    <!-- this one is a little more interesting -->
+    <style>
+      body {
+        background-color: rgb(10, 123, 0);
+        margin: 0;
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        padding: 40px 20px;
+        box-sizing: border-box;
+      }
+      .map-container {
+        width: 100%;
+        max-width: 750px;
+        text-align: center;
+        color: #ffffff;
+      }
+      h1 {
+        font-size: 36px;
+        margin-bottom: 5px;
+      }
+      h4 {
+        margin: 0 0 30px 0;
+        color: #e0f2fe;
+        font-size: 18px;
+      }
+      .school-map-box {
+        position: relative;
+        display: block;
+        width: 100%;
+        background-color: #ffffff;
+        border: 4px solid #000000;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+
+      .school-map-box img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 550px;
+        object-fit: contain;
+        background-color: #ffffff;
+      }
+
+      .back-btn {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        padding: 12px 24px;
+        background-color: #ffffff;
+        color: rgb(10, 123, 0);
+        border: 2px solid #ffffff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 16px;
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- pulls an image from the static folder -->
+    <div class="map-container">
+      <h1>St Marys Senior High School</h1>
+      <h4>Campus Location Map</h4>
+      <div class="school-map-box">
+        <img
+          src="{{ url_for('static', filename='smshsschoolmap.png') }}"
+          alt="St Marys Senior High School Campus Map"
+        />
+        <!-- i would love to tell you the remaining 250+ lines of code for this portion of the program do something interesting but it's just really long code for an amount of nearly identical buttons -->
+        <a
+          href="{{ url_for('building_view', block_name='S-Block') }}"
+          style="
+            position: absolute;
+            top: 60%;
+            left: 67%;
+            width: 32px;
+            height: 32px;
+            background-color: #ffeb3b;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            cursor: pointer;
+            transition:
+              transform 0.1s,
+              background-color 0.1s;
+          "
+          onmouseover="
+            this.style.backgroundColor = '#ffffff';
+            this.style.transform = 'scale(1.15)';
+          "
+          onmouseout="
+            this.style.backgroundColor = '#ffeb3b';
+            this.style.transform = 'scale(1)';
+          "
+          title="View S block info"
+        >
+          S
+        </a>
+        <!-- basically, outline colour, position, and behaviour when hoevered over (last one is just a nice little touch) -->
+        <a
+          href="{{ url_for('building_view', block_name='TC-Block') }}"
+          style="
+            position: absolute;
+            top: 30%;
+            left: 70%;
+            width: 32px;
+            height: 32px;
+            background-color: #ffeb3b;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            cursor: pointer;
+            transition:
+              transform 0.1s,
+              background-color 0.1s;
+          "
+          onmouseover="
+            this.style.backgroundColor = '#ffffff';
+            this.style.transform = 'scale(1.15)';
+          "
+          onmouseout="
+            this.style.backgroundColor = '#ffeb3b';
+            this.style.transform = 'scale(1)';
+          "
+          title="View TC Block Info"
+        >
+          TC
+        </a>
+        <a
+          href="{{ url_for('building_view', block_name='E-Block') }}"
+          style="
+            position: absolute;
+            top: 19%;
+            left: 59%;
+            width: 32px;
+            height: 32px;
+            background-color: #ffeb3b;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            cursor: pointer;
+            transition:
+              transform 0.1s,
+              background-color 0.1s;
+          "
+          onmouseover="
+            this.style.backgroundColor = '#ffffff';
+            this.style.transform = 'scale(1.15)';
+          "
+          onmouseout="
+            this.style.backgroundColor = '#ffeb3b';
+            this.style.transform = 'scale(1)';
+          "
+          title="View E Block Info"
+        >
+          E
+        </a>
+        <!-- every single button past here is practically the exact same, only difference is buildings that aren't dedicated to teaching students are white and don't change colour when the mouse hovers over it -->
+        <a
+          href="{{ url_for('building_view', block_name='B-Block') }}"
+          style="
+            position: absolute;
+            top: 17%;
+            left: 44%;
+            width: 32px;
+            height: 32px;
+            background-color: #ffeb3b;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            cursor: pointer;
+            transition:
+              transform 0.1s,
+              background-color 0.1s;
+          "
+          onmouseover="
+            this.style.backgroundColor = '#ffffff';
+            this.style.transform = 'scale(1.15)';
+          "
+          onmouseout="
+            this.style.backgroundColor = '#ffeb3b';
+            this.style.transform = 'scale(1)';
+          "
+          title="View B Block Info"
+        >
+          B
+        </a>
+        <a
+          href="{{ url_for('building_view', block_name='VG-Block') }}"
+          style="
+            position: absolute;
+            top: 46%;
+            left: 36%;
+            width: 32px;
+            height: 32px;
+            background-color: #ffeb3b;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            cursor: pointer;
+            transition:
+              transform 0.1s,
+              background-color 0.1s;
+          "
+          onmouseover="
+            this.style.backgroundColor = '#ffffff';
+            this.style.transform = 'scale(1.15)';
+          "
+          onmouseout="
+            this.style.backgroundColor = '#ffeb3b';
+            this.style.transform = 'scale(1)';
+          "
+          title="View VG Block Info"
+        >
+          VG
+        </a>
+        <a
+          href="{{ url_for('building_view', block_name='learning-center') }}"
+          style="
+            position: absolute;
+            top: 85%;
+            left: 45%;
+            width: 32px;
+            height: 32px;
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            cursor: pointer;
+            transition:
+              transform 0.1s,
+              background-color 0.1s;
+          "
+          onmouseover="this.style.transform = 'scale(1.15)'"
+          onmouseout="this.style.transform = 'scale(1)'"
+          title="View Learning Center Info"
+        >
+          LC
+        </a>
+        <a
+          href="{{ url_for('building_view', block_name='Library') }}"
+          style="
+            position: absolute;
+            top: 79%;
+            left: 35%;
+            width: 32px;
+            height: 32px;
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            cursor: pointer;
+            transition:
+              transform 0.1s,
+              background-color 0.1s;
+          "
+          onmouseover="this.style.transform = 'scale(1.15)'"
+          onmouseout="this.style.transform = 'scale(1)'"
+          title="View Library Info"
+        >
+          L
+        </a>
+        <a
+          href="{{ url_for('building_view', block_name='Cafe') }}"
+          style="
+            position: absolute;
+            top: 70%;
+            left: 30%;
+            width: 32px;
+            height: 32px;
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            cursor: pointer;
+            transition:
+              transform 0.1s,
+              background-color 0.1s;
+          "
+          onmouseover="this.style.transform = 'scale(1.15)'"
+          onmouseout="this.style.transform = 'scale(1)'"
+          title="View Cafe Info"
+        >
+          C
+        </a>
+        <a
+          href="{{ url_for('building_view', block_name='MPC') }}"
+          style="
+            position: absolute;
+            top: 20%;
+            left: 25%;
+            width: 32px;
+            height: 32px;
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            cursor: pointer;
+            transition:
+              transform 0.1s,
+              background-color 0.1s;
+          "
+          onmouseover="this.style.transform = 'scale(1.15)'"
+          onmouseout="this.style.transform = 'scale(1)'"
+          title="View MPC Info"
+        >
+          MPC
+        </a>
+      </div>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="back-btn">Dashboard</a>
+  </body>
+  <!-- this is a back button -->
+</html>

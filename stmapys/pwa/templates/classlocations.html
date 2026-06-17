@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- sets outlines and colours for the class locations page -->
+    <meta charset="UTF-8" />
+    <title>Class Locations</title>
+    <style>
+      body {
+        background-color: rgb(10, 123, 0);
+        margin: 0;
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        padding: 40px 20px;
+        box-sizing: border-box;
+      }
+      .locations-container {
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        color: #ffffff;
+      }
+      h1 {
+        font-size: 36px;
+        margin-bottom: 5px;
+      }
+      h4 {
+        margin: 0 0 30px 0;
+        color: #e0f2fe;
+        font-size: 18px;
+      }
+      .location-card {
+        background-color: rgba(255, 255, 255, 0.1);
+        margin: 12px 0;
+        padding: 20px;
+        border-radius: 8px;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+      }
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      .time-text {
+        font-size: 14px;
+        color: #e0f2fe;
+        font-weight: bold;
+      }
+      .subject-title {
+        font-size: 22px;
+        font-weight: bold;
+        color: #ffffff;
+        margin: 5px 0;
+      }
+      .building-badge {
+        font-size: 16px;
+        color: #ffeb3b;
+        font-weight: bold;
+        margin-top: 5px;
+      }
+      .back-btn {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        padding: 12px 24px;
+        background-color: #ffffff;
+        color: rgb(10, 123, 0);
+        border: 2px solid #ffffff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 16px;
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- creates the container for the class locations, setting out a simple and set of requirements and items to display -->
+    <div class="locations-container">
+      <h1>Class Finder</h1>
+      <h4>Room & Building Locations for {{ day }}</h4>
+      {% for item in schedule %}
+      <div class="location-card">
+        <div class="card-header">
+          <span class="time-text">{{ item.start }} - {{ item.end }}</span>
+        </div>
+        <div class="subject-title">{{ item.subject }}</div>
+        <div class="building-badge">Location: {{ item.location }}</div>
+      </div>
+      {% else %}
+      <p>No classes scheduled for today.</p>
+      {% endfor %}
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="back-btn">Dashboard</a>
+  </body>
+  <!-- part above this is a button to navigate back to the dashboard -->
+</html>

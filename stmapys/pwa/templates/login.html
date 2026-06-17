@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='Styles.css') }}"
+    />
+    <title>Login</title>
+  </head>
+  <body>
+    <h1>St Mapys</h1>
+    <!-- creates a form for users to login with a username and password -->
+    {% with messages = get_flashed_messages(with_categories=true) %} {% if
+    messages %} {% for category, message in messages %}
+    <div class="alert alert-{{ category }}">{{ message }}</div>
+    <!-- outlines types of inputs taken and whether they are needed or not (default of yes) -->
+    {% endfor %} {% endif %} {% endwith %}
+    <form method="POST" action="{{ url_for('login') }}">
+      <p>
+        <label>Username:</label>
+        <input type="text" name="username" required />
+      </p>
+      <p>
+        <label>Password:</label>
+        <input type="password" name="password" required />
+      </p>
+      <p>
+        <button type="submit">Login</button>
+      </p>
+      <p>
+        Need an account? <a href="{{ url_for('register') }}">Register here</a>
+      </p>
+      <!-- creates link to register page in the event of having never lodged an account before -->
+    </form>
+  </body>
+</html>

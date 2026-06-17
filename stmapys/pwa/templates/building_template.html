@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ title }} Info</title>
+    <!-- style outlines the colours of the elements, telling them how to react depending on the outcome of the logic -->
+    <style>
+      body {
+        background-color: rgb(10, 123, 0);
+        margin: 0;
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        padding: 40px 20px;
+        box-sizing: border-box;
+      }
+      .building-container {
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        color: #ffffff;
+      }
+      h1 {
+        font-size: 42px;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+      }
+      h4 {
+        margin: 0 0 30px 0;
+        color: #e0f2fe;
+        font-size: 16px;
+        letter-spacing: 1px;
+      }
+      .status-box {
+        border-radius: 8px;
+        padding: 15px 20px;
+        margin-bottom: 25px;
+        font-weight: bold;
+        font-size: 18px;
+        border: 2px solid #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      .status-active {
+        background-color: #1e7e34;
+        color: #ffffff;
+      }
+      .status-inactive {
+        background-color: #930000;
+        color: #ffffff;
+      }
+      .class-list-item {
+        font-size: 16px;
+        background-color: rgba(0, 0, 0, 0.2);
+        margin: 8px auto 0 auto;
+        padding: 8px;
+        border-radius: 4px;
+        max-width: 400px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .info-card {
+        background-color: #ffffff;
+        color: #000000;
+        border: 4px solid #000000;
+        border-radius: 12px;
+        padding: 30px 25px;
+        text-align: left;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+      .info-card h3 {
+        margin-top: 0;
+        font-size: 20px;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 8px;
+        color: rgb(10, 123, 0);
+      }
+      .info-card p {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 0;
+      }
+      .back-btn {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        padding: 12px 24px;
+        background-color: #ffffff;
+        color: rgb(10, 123, 0);
+        border: 2px solid #ffffff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 16px;
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- if there is a class in the building the user is viewing, pull the class data and display it, if not then don't -->
+    <div class="building-container">
+      <h1>{{ title }}</h1>
+      <h4>Super Duper Cool Interactive Class Map System</h4>
+      {% if has_class %}
+      <div class="status-box status-active">
+        You have a class in this building today. {% for c in matched_classes %}
+        <div class="class-list-item">
+          <span> {{ c.time }}</span>
+          <span><strong>{{ c.subject }}</strong></span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="status-box status-inactive">No classes scheduled.</div>
+      {% endif %}
+      <div class="info-card">
+        <h3>Building Profile & Information</h3>
+        <p>{{ description }}</p>
+      </div>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="back-btn">Dashboard</a>
+    <!-- button for the dashboard page-->
+    <a
+      href="{{ url_for('smshs') }}"
+      style="
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        padding: 12px 24px;
+        background-color: #ffffff;
+        color: rgb(10, 123, 0);
+        border: 2px solid #ffffff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 16px;
+        z-index: 1000;
+      "
+    >
+      Back to Map
+    </a>
+    <!-- button that takes the user back to smshs.html -->
+  </body>
+</html>

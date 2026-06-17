@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- outlines style and look of the profile page -->
+    <meta charset="UTF-8" />
+    <title>My Profile</title>
+    <style>
+      body {
+        background-color: rgb(10, 123, 0);
+        margin: 0;
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        padding: 40px 20px;
+        box-sizing: border-box;
+      }
+      .profile-container {
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+        color: #ffffff;
+      }
+      h2 {
+        color: #ffffff;
+        font-size: 32px;
+        margin-top: 40px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 8px;
+      }
+      p {
+        font-size: 18px;
+        margin: 12px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 10px 15px;
+        border-radius: 6px;
+      }
+      strong {
+        color: #e0f2fe;
+      }
+      input[type="text"] {
+        background-color: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 4px;
+        color: white;
+        padding: 6px 10px;
+        font-size: 16px;
+        width: 60%;
+        box-sizing: border-box;
+      }
+      input[type="text"]:focus {
+        background-color: rgba(255, 255, 255, 0.3);
+        outline: none;
+        border-color: #ffffff;
+      }
+      .save-btn {
+        width: 100%;
+        padding: 14px;
+        background-color: #000000;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transition: transform 0.1s;
+      }
+      .save-btn:active {
+        transform: scale(0.98);
+      }
+      .back-btn {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        padding: 12px 24px;
+        background-color: #ffffff;
+        color: rgb(10, 123, 0);
+        border: 2px solid #ffffff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 16px;
+        z-index: 1000;
+      }
+      .alert {
+        padding: 10px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+    </style>
+  </head>
+  <!-- pulls data from differing databases and allows users to interact with the line variables to change the values in the database tied to their userID -->
+  <body>
+    <div class="profile-container">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div class="alert">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %}
+      <h2>User Profile</h2>
+      <p><strong>Username:</strong> <span>{{ current_user.username }}</span></p>
+      <p><strong>User ID:</strong> <span>{{ current_user.id }}</span></p>
+      <form method="POST" action="{{ url_for('profile') }}">
+        <h2>My Classes</h2>
+        <p>
+          <strong>Line 1:</strong>
+          <input
+            type="text"
+            name="line1"
+            value="{{ current_user.line1 or '' }}"
+          />
+        </p>
+        <p>
+          <strong>Line 2:</strong>
+          <input
+            type="text"
+            name="line2"
+            value="{{ current_user.line2 or '' }}"
+          />
+        </p>
+        <p>
+          <strong>Line 3:</strong>
+          <input
+            type="text"
+            name="line3"
+            value="{{ current_user.line3 or '' }}"
+          />
+        </p>
+        <p>
+          <strong>Line 4:</strong>
+          <input
+            type="text"
+            name="line4"
+            value="{{ current_user.line4 or '' }}"
+          />
+        </p>
+        <p>
+          <strong>Line 5:</strong>
+          <input
+            type="text"
+            name="line5"
+            value="{{ current_user.line5 or '' }}"
+          />
+        </p>
+        <p>
+          <strong>Line 6:</strong>
+          <input
+            type="text"
+            name="line6"
+            value="{{ current_user.line6 or '' }}"
+          />
+        </p>
+        <p>
+          <strong>Line 7:</strong>
+          <input
+            type="text"
+            name="line7"
+            value="{{ current_user.line7 or '' }}"
+          />
+        </p>
+        <p>
+          <strong>Line 8:</strong>
+          <input
+            type="text"
+            name="line8"
+            value="{{ current_user.line8 or '' }}"
+          />
+        </p>
+        <button type="submit" class="save-btn">Save Changes</button>
+      </form>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="back-btn">Dashboard</a>
+  </body>
+  <!-- above this is a back button, i wonder what it does -->
+</html>

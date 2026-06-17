@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Today's Timetable</title>
+    <style>
+      body {
+        background-color: rgb(10, 123, 0);
+        margin: 0;
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        padding: 40px 20px;
+        box-sizing: border-box;
+      }
+
+      .timetable-container {
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        color: #ffffff;
+      }
+      .live-banner {
+        background-color: #000000;
+        border: 3px solid #ffffff;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 30px;
+      }
+      .live-banner h3 {
+        margin: 0;
+        color: #ffeb3b;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+      .live-banner h2 {
+        margin: 10px 0 0 0;
+        font-size: 28px;
+      }
+      h1 {
+        font-size: 36px;
+        margin-bottom: 5px;
+      }
+      h4 {
+        margin: 0 0 25px 0;
+        color: #e0f2fe;
+        font-size: 18px;
+      }
+      .time-slot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: rgba(255, 255, 255, 0.1);
+        margin: 10px 0;
+        padding: 15px 20px;
+        border-radius: 6px;
+        border-left: 5px solid transparent;
+      }
+      .time-slot.active-now {
+        background-color: rgba(255, 255, 255, 0.25);
+        border-left: 5px solid #ffeb3b;
+        font-weight: bold;
+      }
+      .time-meta {
+        text-align: left;
+      }
+      .time-text {
+        font-size: 14px;
+        color: #e0f2fe;
+      }
+      .subject-text {
+        font-size: 20px;
+      }
+      .back-btn {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        padding: 12px 24px;
+        background-color: #ffffff;
+        color: rgb(10, 123, 0);
+        border: 2px solid #ffffff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="timetable-container">
+      <!-- this code tracks the live line, displaying whatever line it currently is for the current time -->
+      <div class="live-banner">
+        <h3>Current Class Right Now</h3>
+        <h2>{{ current_class }}</h2>
+      </div>
+      <h1>My Timetable</h1>
+      <h4>Schedule for {{ day }}</h4>
+      {% for slot in schedule %}
+      <div class="time-slot {% if slot.is_current %}active-now{% endif %}">
+        <div class="time-meta">
+          <div class="time-text">{{ slot.start }} - {{ slot.end }}</div>
+          <div class="time-text">Line {{ slot.line }}</div>
+        </div>
+        <div class="subject-text">{{ slot.subject }}</div>
+      </div>
+      {% else %}
+      <p>No classes scheduled for today.</p>
+      {% endfor %}
+    </div>
+    <!-- the code above displays the timetable, using the amount of periods in the day in a for loop to display the periods, pulling the time of start, end, subject, ect. for display -->
+    <a href="{{ url_for('dashboard') }}" class="back-btn">Dashboard</a>
+  </body>
+  <!-- oh my goodness its a back button, it leads BACK to the dashboard page-->
+</html>
