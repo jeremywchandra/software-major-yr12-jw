@@ -1,0 +1,7 @@
+INSTRUCTIONS ON HOW TO RUN (If running in a codespace, or Visual Studio)
+Install Python 3.12 (Or higher (Idk if there's higher atm but that is future proofing I guess)
+Run these bash commands: 'pip install flask'
+'pip install -U Flask-SQLAlchemy'
+'pip install flask-login'
+'pip install flask-bcrypt'
+For a reason that I am not smart enough to diagnose, My login page doesn't seem to respond to the html requirements when ran in a codespace, for optimal running, please run this on Visual Studio as it was developed on there and never had any issues of this variety on there
